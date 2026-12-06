@@ -18,6 +18,13 @@ import 'package:internet_connection_checker/internet_connection_checker.dart'
     as _i973;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/auth/data/datasources/auth_remote_data_source.dart'
+    as _i107;
+import '../../features/auth/data/repositories/auth_repo_impl.dart' as _i662;
+import '../../features/auth/domain/repositories/auth_repo.dart' as _i723;
+import '../../features/auth/domain/usecases/login_use_case.dart' as _i37;
+import '../../features/auth/presentation/manager/auth_cubit/auth_cubit.dart'
+    as _i343;
 import '../cubit/theme_cubit.dart' as _i319;
 import '../network/network_checker.dart' as _i387;
 import 'api_service.dart' as _i738;
@@ -44,6 +51,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i738.ApiService>(() => _i738.ApiService(gh<_i361.Dio>()));
     gh.factory<_i387.NetworkChecker>(
       () => _i387.NetworkCheckerImp(gh<_i973.InternetConnectionChecker>()),
+    );
+    gh.factory<_i107.AuthRemoteDataSource>(
+      () => _i107.AuthRemoteDataSourceImpl(apiService: gh<_i738.ApiService>()),
+    );
+    gh.factory<_i723.AuthRepo>(
+      () => _i662.AuthRepoImpl(
+        authRemoteDataSource: gh<_i107.AuthRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i37.LoginUseCase>(
+      () => _i37.LoginUseCase(authRepo: gh<_i723.AuthRepo>()),
+    );
+    gh.lazySingleton<_i343.AuthCubit>(
+      () => _i343.AuthCubit(loginUseCase: gh<_i37.LoginUseCase>()),
     );
     return this;
   }
