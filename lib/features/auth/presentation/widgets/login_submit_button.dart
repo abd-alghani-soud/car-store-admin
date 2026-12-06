@@ -23,8 +23,7 @@ class LoginSubmitButton extends StatelessWidget {
           if (state.loginInf != null && state.loginInf!.token.isNotEmpty) {
             await SharedPreferencesService.storeToken(state.loginInf!.token);
           }
-          if (context.mounted) {
-          }
+          if (context.mounted) {}
         }
       },
       builder: (context, state) {
